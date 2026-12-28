@@ -2,7 +2,13 @@
 
 Pídele a Claude un Reel, un anuncio, un carrusel o una capa animada, para la marca que quieras, y recibe el archivo listo para subir.
 
-![Video de ejemplo, estilo ancla](docs/ejemplos/ancla.gif)
+| **Ancla** | **Historia** |
+| --- | --- |
+| ![Estilo ancla](docs/ejemplos/ancla.gif) | ![Estilo historia](docs/ejemplos/historia.gif) |
+| **Resplandor** | **Rebote** |
+| ![Estilo resplandor](docs/ejemplos/resplandor.gif) | ![Estilo rebote](docs/ejemplos/rebote.gif) |
+| **Demo** | **Señal** |
+| ![Estilo demo](docs/ejemplos/demo.gif) | ![Estilo señal](docs/ejemplos/senal.gif) |
 
 ## Qué hace
 
@@ -27,7 +33,7 @@ npm run estudio doctor
 claude
 ```
 
-Las 5 skills propias se activan al abrir la carpeta. Claude Code te preguntará si confías en ella y si quieres instalar el plugin oficial de HyperFrames, que agrega edición de metraje, subtítulos y unos 450 efectos. Acepta para tener todo.
+Las 6 skills propias se activan al abrir la carpeta. Claude Code te preguntará si confías en ella y si quieres instalar el plugin oficial de HyperFrames, que agrega edición de metraje, subtítulos y unos 450 efectos. Acepta para tener todo.
 
 <details>
 <summary>Usarlo como plugin desde cualquier carpeta</summary>
@@ -58,15 +64,56 @@ Las 123 guías se consultan solo cuando hacen falta. Si prefieres tenerlas como 
 
 Hay más en [recetas](docs/recetas.md).
 
-## Los dos estilos de video
+## Los seis estilos de video
 
-**Ancla.** El símbolo de la marca no se mueve. El mundo cambia detrás en cada golpe de la música, acelera, hace una pausa y revela el nombre.
+| Estilo | Para qué | Dura |
+| --- | --- | --- |
+| [Ancla](#ancla) | Marca, app, identidad | 9 s |
+| [Historia](#historia) | Vender un producto, evento o reserva | 14 s |
+| [Resplandor](#resplandor) | Presentar una idea o un cambio de mirada | 23 s |
+| [Rebote](#rebote) | Deporte, comunidad, eventos, público joven | 22 s |
+| [Demo](#demo) | Software y servicios en línea | 28 s |
+| [Señal](#señal) | Tecnología, agencias, lanzamientos con tensión | 21 s |
+
+Pídelo por nombre ("estilo rebote") o deja que Claude elija.
+
+### Ancla
+
+El símbolo de la marca no se mueve. El mundo cambia detrás en cada golpe de la música, acelera, hace una pausa y revela el nombre.
 
 ![Escenas del estilo ancla](docs/ejemplos/ancla.png)
 
-**Historia.** Un producto viaja por toda la película: aparece, se compra, el botón se vuelve la pantalla, la confirmación se vuelve multitud y termina en la marca.
+### Historia
+
+Un producto viaja por toda la película: aparece, se compra, el botón se vuelve la pantalla, la confirmación se vuelve multitud y termina en la marca.
 
 ![Escenas del estilo historia](docs/ejemplos/historia.png)
+
+Este estilo tiene su propia skill, `historia-producto`, y también se exporta como un HTML que se abre sin internet.
+
+### Resplandor
+
+Una frase en la oscuridad cambia de sentido. Un punto de luz la recorre, se abre en una galería que gira y termina llenando la pantalla.
+
+![Escenas del estilo resplandor](docs/ejemplos/resplandor.png)
+
+### Rebote
+
+Una pelota levanta letras gigantes, arma palabras con cubos, escribe con puntos y acaba como punto final de la marca.
+
+![Escenas del estilo rebote](docs/ejemplos/rebote.png)
+
+### Demo
+
+Alguien pide algo, la interfaz trabaja y la última columna se llena sola. Entre pantalla y pantalla, frases cortas y seda de color.
+
+![Escenas del estilo demo](docs/ejemplos/demo.png)
+
+### Señal
+
+Texto que se teclea, letras medidas con coordenadas, ventanas que se amontonan e imágenes hechas de signos.
+
+![Escenas del estilo señal](docs/ejemplos/senal.png)
 
 Las marcas de los ejemplos son ficticias.
 
@@ -75,9 +122,10 @@ Las marcas de los ejemplos son ficticias.
 Cada pieza es un `brief.json`. También puedes editarlo a mano:
 
 ```bash
-node scripts/estudio.mjs nuevo mi-anuncio --plantilla ancla   # o historia, oferta, capa, carrusel, post
+node scripts/estudio.mjs nuevo mi-anuncio --plantilla ancla   # o historia, resplandor, rebote, demo, senal, oferta, capa, carrusel, post
 node scripts/estudio.mjs revisar proyectos/mi-anuncio         # cuadros para revisar
 node scripts/estudio.mjs render proyectos/mi-anuncio --formato 9:16
+node scripts/estudio.mjs html proyectos/mi-anuncio            # vista previa en un solo archivo
 ```
 
 Los campos están en [escenas.md](.claude/skills/video-motion/references/escenas.md).

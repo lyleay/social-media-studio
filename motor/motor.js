@@ -259,17 +259,48 @@
     P.sort((a, b) => a.f - b.f); puntos.p = P; puntos.libre = 2 * (rx - n * paso) - 40 * U;
   }
 
+  // ---------- ayudas compartidas por los estilos de motor/estilos ----------
+  // Letras que entran una por una. x es el borde izquierdo.
+  function letras(g, s, x, y, px, t, t0, o = {}) {
+    const w = o.w || 600, ls = o.ls ?? -.04, paso = o.paso ?? .03, dur = o.dur || .4; s = String(s);
+    for (let i = 0; i < s.length; i++) { const a = tw(t, t0 + i * paso, dur); if (a <= 0 || s[i] === ' ') continue; const xx = x + medir(g, s.slice(0, i), px, w, ls); g.save(); g.translate(xx, y + (1 - a) * px * (o.sube ?? .5)); g.rotate((1 - a) * (o.giro ?? .18)); txt(g, s[i], 0, 0, px, { al: 'left', c: o.c, w, ls, a: a * (o.a ?? 1), f: o.f }); g.restore(); }
+  }
+  // Texto que se teclea, con cursor.
+  function tecleo(g, s, x, y, px, n, t, o = {}) { const v = String(s).slice(0, max(0, floor(n))); const w = v ? txt(g, v, x, y, px, { al: 'left', w: 450, ls: -.02, ...o }) : 0; if (o.cur && (n < s.length || (t * 2.2) % 1 < .55)) { g.fillStyle = o.cur; g.fillRect(x + w + px * .06, y - px * .55, max(2, px * .06), px * 1.05); } return w; }
+  const mezcla = (a, b, t) => { const p = hex(a), q = hex(b); return '#' + p.map((v, i) => Math.round(mix(v, q[i], cl(t))).toString(16).padStart(2, '0')).join(''); };
+  const alfa = (c, a) => c + Math.round(cl(a) * 255).toString(16).padStart(2, '0');
+  function luz(g, x, y, r, c, a = 1) { if (r <= 0) return; const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, alfa(c, a)); q.addColorStop(.35, alfa(c, a * .42)); q.addColorStop(1, alfa(c, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  function grano(g, a = .05) { const c = grano.c ||= (() => { const c = mk(256, 256), q = c.getContext('2d'), d = q.createImageData(256, 256); for (let i = 0; i < 65536; i++) { const v = rnd(i + 9e5) * 255; d.data.set([v, v, v, 255], i * 4); } q.putImageData(d, 0, 0); return c; })(); g.save(); g.globalAlpha = a; g.globalCompositeOperation = 'overlay'; g.fillStyle = g.createPattern(c, 'repeat'); g.fillRect(0, 0, W, H); g.restore(); }
+  // Letra pesada que llena exactamente la caja: elige el ancho de la fuente y ajusta el resto.
+  const ANCHOS = ['extra-condensed', 'condensed', 'semi-condensed', 'normal', 'semi-expanded', 'expanded'], cajas = {};
+  function bloque(g, s, x, y, w, h, c) {
+    s = String(s); if (h < 1 || w < 1 || !s.trim()) return; const fam = B.marca.fuente ? F : 'Bloque, Marca, sans-serif', k = cajas[s] ||= ANCHOS.map(st => { g.save(); g.font = `900 200px ${fam}`; g.fontStretch = st; g.letterSpacing = '-4px'; const m = g.measureText(s); g.restore(); return { st, l: m.actualBoundingBoxLeft, w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, a: m.actualBoundingBoxAscent, h: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent }; });
+    const m = k.reduce((p, q) => abs(Math.log(q.w / q.h / (w / h))) < abs(Math.log(p.w / p.h / (w / h))) ? q : p); g.save(); g.translate(x, y); g.scale(w / m.w, h / m.h); g.font = `900 200px ${fam}`; g.fontStretch = m.st; g.letterSpacing = '-4px'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = c; g.fillText(s, m.l, m.a); g.restore();
+  }
+  // Arte de relleno para tarjetas y ventanas sin imagen.
+  function arte(g, x, y, w, h, i, im) {
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); if (im && imgs[im]) { foto(g, imgs[im], x, y, w, h); g.restore(); return; }
+    const P = [C.principal, C.acento, C.secundario, C.claro, C.oscuro], a = P[i % 5], b = P[(i + 1 + (i % 3)) % 5], q = min(w, h); g.fillStyle = a; g.fillRect(x, y, w, h);
+    if (i % 4 === 0) for (let j = 6; j > 0; j--) circ(g, x + w * .5, y + h * .55, q * .11 * j, j & 1 ? a : b);
+    else if (i % 4 === 1) for (let j = -1; j < 9; j++) { g.beginPath(); for (let u = 0; u <= 24; u++) g.lineTo(x + w * u / 24, y + h * j / 7 + sin(u * .8 + j) * q * .05); g.lineWidth = q * .045; g.strokeStyle = b; g.stroke(); }
+    else if (i % 4 === 2) { circ(g, x + w * .5, y + h * .42, q * .3, b); g.fillStyle = mezcla(a, b, .5); g.beginPath(); g.moveTo(x, y + h); g.lineTo(x, y + h * .75); g.quadraticCurveTo(x + w * .35, y + h * .5, x + w * .62, y + h * .74); g.quadraticCurveTo(x + w * .8, y + h * .88, x + w, y + h * .68); g.lineTo(x + w, y + h); g.fill(); }
+    else { for (let j = 0; j < 5; j++) for (let l = 0; l < 7; l++) if ((j + l) & 1) { g.fillStyle = b; g.fillRect(x + w * j / 5, y + h * l / 7, w / 5 + 1, h / 7 + 1); } }
+    if (i % 4 !== 1) simbolo(g, x + w * .5, y + h * (i % 4 === 2 ? .42 : .55), q * .26, sobre(i % 4 === 2 ? b : a)); g.restore();
+  }
+  const K = { B, W, H, U, CX, CY, VERT, ALTO, C, F, MONO, Z, S, path, vb, imgs, TAU, cl, mix, seg, E, tw, rnd, mk, hex, lum, contra, sobre, col, smooth, noise, fbm, font, txt, medir, lineas, ajustar, fondo, rr, circ, linea, tarjeta, foto, simbolo, palomita, cursor, cinetico, pie, letras, tecleo, mezcla, alfa, luz, grano, bloque, arte, cuadro: () => cuadro, sig: s => B.escenas[s.i + 1] };
+  for (const f of window.ESCENAS || []) Object.assign(M, f(K));
+
   // ---------- reproducción ----------
   let acc = 0, cuadro = 0; const L = B.escenas.map((s, i) => { const o = { ...s, i, t0: acc, d: s.segundos }; acc += s.segundos; return o; });
   const out = document.getElementById('lienzo'), g2 = out.getContext('2d', { alpha: true }), buf = mk(W, H), gb = buf.getContext('2d');
   window.renderAt = t => {
-    t = cl(t, 0, acc - 1e-4); const s = L.find(x => t < x.t0 + x.d) || L[L.length - 1], n = B.transparente || B.tipo === 'imagenes' || s.tipo === 'foto' ? 1 : (B.muestras || 4); g2.globalAlpha = 1; g2.clearRect(0, 0, W, H); cuadro = t - s.t0; // las cifras cambian por cuadro, no por submuestra
+    t = cl(t, 0, acc - 1e-4); const s = L.find(x => t < x.t0 + x.d) || L[L.length - 1], n = B.transparente || B.tipo === 'imagenes' || ['foto', 'pixeles'].includes(s.tipo) ? 1 : (B.muestras || 4); g2.globalAlpha = 1; g2.clearRect(0, 0, W, H); cuadro = t - s.t0; // las cifras cambian por cuadro, no por submuestra
     for (let i = 0; i < n; i++) { const tt = cl(t - s.t0 + ((i + .5) / n - .5) * .6 / B.fps * (n > 1 ? 1 : 0), 0, s.d - 1e-4); gb.setTransform(1, 0, 0, 1, 0, 0); gb.globalAlpha = 1; if (B.transparente) gb.clearRect(0, 0, W, H); gb.save(); M[s.tipo](gb, tt, s.d, s); gb.restore(); g2.globalAlpha = 1 / (i + 1); g2.drawImage(buf, 0, 0); }
   };
   window.TIPOS = Object.keys(M);
-  const cargar = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error('No se pudo cargar ' + u)); i.src = 'assets/' + u; });
+  const cargar = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(Error('No se pudo cargar ' + u)); i.src = window.RECURSOS?.[u] || 'assets/' + u; });
   const listo = (async () => {
-    await Promise.all([450, 600, 750, 850].map(w => document.fonts.load(`${w} 40px Marca`, 'Añ¿1')));
+    await Promise.all([450, 600, 750, 850].map(w => document.fonts.load(`${w} 40px Marca`, 'Añ¿1')).concat(document.fonts.load('900 40px Bloque', 'Añ1')));
     const u = new Set(B.escenas.map(s => s.imagen).concat(B.producto?.imagen).filter(Boolean)); await Promise.all([...u].map(async x => { imgs[x] = await cargar(x); }));
     if (B.marca.simbolo?.imagen) sello = await cargar(B.marca.simbolo.imagen);
     window.renderAt(window.__ultimo || 0);

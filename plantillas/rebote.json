@@ -1,0 +1,73 @@
+{
+  "tipo": "video",
+  "marca": {
+    "nombre": "Brinco",
+    "simbolo": {
+      "trazo": "M50 8 A42 42 0 1 1 49.9 8 Z M22 46 C36 62 64 62 78 46 L78 58 C64 76 36 76 22 58 Z",
+      "caja": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "colores": {
+      "claro": "#FFF8F1",
+      "oscuro": "#140F2B",
+      "principal": "#FF3D7F",
+      "secundario": "#3B2BFF",
+      "acento": "#FFE14A"
+    }
+  },
+  "bpm": 124,
+  "formatos": [
+    "16:9",
+    "9:16"
+  ],
+  "musica": true,
+  "ambiente": "saltos",
+  "escenas": [
+    {
+      "tipo": "rebote",
+      "golpes": 7,
+      "texto": "Sal a jugar"
+    },
+    {
+      "tipo": "cubos",
+      "golpes": 5,
+      "texto": "SALTA"
+    },
+    {
+      "tipo": "iconos",
+      "golpes": 7,
+      "texto": "Elige cancha"
+    },
+    {
+      "tipo": "moneda",
+      "golpes": 7,
+      "texto": "Junta puntos"
+    },
+    {
+      "tipo": "mundo",
+      "golpes": 7,
+      "texto": "Donde estés"
+    },
+    {
+      "tipo": "acordeon",
+      "golpes": 5,
+      "palabras": [
+        "Futbol",
+        "Básquet",
+        "Pádel",
+        "Tenis",
+        "Voley"
+      ]
+    },
+    {
+      "tipo": "remate",
+      "golpes": 8,
+      "lema": "Tu cancha, a un toque",
+      "cta": "Reserva hoy"
+    }
+  ]
+}

@@ -17,7 +17,8 @@ Pregunta solo lo que cambie el resultado y no puedas deducir, en un único mensa
 
 | Piden | Usa |
 | --- | --- |
-| Video de marca, lanzamiento, promoción, anuncio animado | skill `video-motion` |
+| Comercial de un producto, evento o reserva, con compra animada | skill `historia-producto` |
+| Video de marca, lanzamiento, promoción, demo de software, anuncio animado | skill `video-motion` (seis estilos) |
 | Post, carrusel, historia fija, cita, dato | skill `piezas-estaticas` |
 | Rótulo, botón de seguir o etiqueta para poner sobre otro video | skill `capas` |
 | Texto del post, guion, ganchos, hashtags, calendario, estrategia, métricas | skill `biblioteca` |
