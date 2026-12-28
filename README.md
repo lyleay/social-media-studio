@@ -2,10 +2,13 @@
 
 Pídele a Claude un Reel, un anuncio, un carrusel o una capa animada, para la marca que quieras, y recibe el archivo listo para subir.
 
-| | |
+| **Ancla** | **Historia** |
 | --- | --- |
-| ![Estilo ancla](docs/ejemplos/ancla.gif) | ![Estilo resplandor](docs/ejemplos/resplandor.gif) |
-| ![Estilo rebote](docs/ejemplos/rebote.gif) | ![Estilo demo](docs/ejemplos/demo.gif) |
+| ![Estilo ancla](docs/ejemplos/ancla.gif) | ![Estilo historia](docs/ejemplos/historia.gif) |
+| **Resplandor** | **Rebote** |
+| ![Estilo resplandor](docs/ejemplos/resplandor.gif) | ![Estilo rebote](docs/ejemplos/rebote.gif) |
+| **Demo** | **Señal** |
+| ![Estilo demo](docs/ejemplos/demo.gif) | ![Estilo señal](docs/ejemplos/senal.gif) |
 
 ## Qué hace
 
