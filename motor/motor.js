@@ -192,7 +192,7 @@
       const z = tw(t, 0, .75, E.io), v = mix(.002, 1, tw(t, .45, d - 1, E.io)), N = s.hasta || 500; fondo(g, C.principal); g.save(); g.globalAlpha = z; fondo(g, C.oscuro); g.restore(); if (!puntos.p) puntos();
       const P = puntos.p, o = P[0], k = mix(150 / 15, 1, z); g.save(); g.translate(CX + o.x * z - o.x * k, CY + o.y * z - o.y * k); g.scale(k, k);
       P.forEach((p, i) => { const on = cl(v * P.length - i + (i ? 0 : 1)), r = 15 * U * (1 + .4 * sin(PI * on) * (on < 1 ? 1 : 0)); if (i && z < .25) return; g.globalAlpha = i ? cl((z - .25) * 2) : 1; circ(g, p.x, p.y, r, on > .3 ? [C.acento, C.secundario, C.acento][p.j % 3] : '#8b8aa533'); }); g.restore();
-      const a = tw(t, .6, .3); const tq = floor(t * 20) / 20, vq = tq >= d - .55 ? 1 : mix(.002, 1, tw(tq, .45, d - 1, E.io)); txt(g, floor(N * vq + .001).toLocaleString('es-MX'), CX, CY - 14 * U, 190 * U, { c: sobre(C.oscuro), w: 700, a, max: puntos.libre }); txt(g, s.etiqueta || '', CX, CY + 108 * U, 42 * U, { c: sobre(C.oscuro), w: 480, a: a * .8, max: puntos.libre * .8 });
+      const a = tw(t, .6, .3); const tq = floor(cuadro * 20) / 20, vq = tq >= d - .55 ? 1 : mix(.002, 1, tw(tq, .45, d - 1, E.io)); txt(g, floor(N * vq + .001).toLocaleString('es-MX'), CX, CY - 14 * U, 190 * U, { c: sobre(C.oscuro), w: 700, a, max: puntos.libre }); txt(g, s.etiqueta || '', CX, CY + 108 * U, 42 * U, { c: sobre(C.oscuro), w: 480, a: a * .8, max: puntos.libre * .8 });
     },
     celebracion(g, t, d, s) {
       const a = tw(t, 0, .42, E.io), f = col(s.fondo, C.claro); fondo(g, C.oscuro);
@@ -260,10 +260,10 @@
   }
 
   // ---------- reproducción ----------
-  let acc = 0; const L = B.escenas.map((s, i) => { const o = { ...s, i, t0: acc, d: s.segundos }; acc += s.segundos; return o; });
+  let acc = 0, cuadro = 0; const L = B.escenas.map((s, i) => { const o = { ...s, i, t0: acc, d: s.segundos }; acc += s.segundos; return o; });
   const out = document.getElementById('lienzo'), g2 = out.getContext('2d', { alpha: true }), buf = mk(W, H), gb = buf.getContext('2d');
   window.renderAt = t => {
-    t = cl(t, 0, acc - 1e-4); const s = L.find(x => t < x.t0 + x.d) || L[L.length - 1], n = B.transparente || B.tipo === 'imagenes' || s.tipo === 'foto' ? 1 : (B.muestras || 4); g2.globalAlpha = 1; g2.clearRect(0, 0, W, H);
+    t = cl(t, 0, acc - 1e-4); const s = L.find(x => t < x.t0 + x.d) || L[L.length - 1], n = B.transparente || B.tipo === 'imagenes' || s.tipo === 'foto' ? 1 : (B.muestras || 4); g2.globalAlpha = 1; g2.clearRect(0, 0, W, H); cuadro = t - s.t0; // las cifras cambian por cuadro, no por submuestra
     for (let i = 0; i < n; i++) { const tt = cl(t - s.t0 + ((i + .5) / n - .5) * .6 / B.fps * (n > 1 ? 1 : 0), 0, s.d - 1e-4); gb.setTransform(1, 0, 0, 1, 0, 0); gb.globalAlpha = 1; if (B.transparente) gb.clearRect(0, 0, W, H); gb.save(); M[s.tipo](gb, tt, s.d, s); gb.restore(); g2.globalAlpha = 1 / (i + 1); g2.drawImage(buf, 0, 0); }
   };
   window.TIPOS = Object.keys(M);
