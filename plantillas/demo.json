@@ -1,0 +1,153 @@
+{
+  "tipo": "video",
+  "marca": {
+    "nombre": "Folio",
+    "simbolo": {
+      "trazo": "M20 8 H62 L82 28 V92 H20 Z M34 44 V52 H68 V44 Z M34 62 V70 H56 V62 Z",
+      "caja": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "colores": {
+      "claro": "#F5F8FD",
+      "oscuro": "#101828",
+      "principal": "#1D5FE6",
+      "secundario": "#A9CDFF",
+      "acento": "#19B37B"
+    }
+  },
+  "bpm": 104,
+  "formatos": [
+    "16:9",
+    "9:16"
+  ],
+  "musica": true,
+  "ambiente": "suave",
+  "escenas": [
+    {
+      "tipo": "apertura",
+      "golpes": 4
+    },
+    {
+      "tipo": "consulta",
+      "golpes": 8,
+      "texto": "Facturas vencidas de más de 30 días",
+      "ayuda": "Pregunta lo que quieras",
+      "sugerencias": [
+        "Cobros del mes",
+        "Clientes nuevos",
+        "Gastos fijos"
+      ]
+    },
+    {
+      "tipo": "pasos",
+      "golpes": 8,
+      "pregunta": "Facturas vencidas de más de 30 días",
+      "pasos": [
+        "Revisé tus cuentas",
+        "Crucé pagos y facturas",
+        "Ordené por monto"
+      ],
+      "resultado": "6 facturas por cobrar"
+    },
+    {
+      "tipo": "tabla",
+      "golpes": 11,
+      "titulo": "Por cobrar",
+      "boton": "Enviar recordatorio",
+      "columnas": [
+        "Cliente",
+        "Monto",
+        "Vencida",
+        "Siguiente paso"
+      ],
+      "filas": [
+        [
+          "Taller Roble",
+          "$18,400",
+          "64 días",
+          "Llamar hoy"
+        ],
+        [
+          "Café Andén",
+          "$9,250",
+          "52 días",
+          "Correo listo"
+        ],
+        [
+          "Estudio Lima",
+          "$7,900",
+          "47 días",
+          "Correo listo"
+        ],
+        [
+          "Casa Nogal",
+          "$5,120",
+          "41 días",
+          "Correo listo"
+        ],
+        [
+          "Imprenta Sur",
+          "$3,680",
+          "35 días",
+          "Esperar pago"
+        ],
+        [
+          "Flores Mar",
+          "$2,300",
+          "33 días",
+          "Correo listo"
+        ]
+      ]
+    },
+    {
+      "tipo": "remarca",
+      "golpes": 6,
+      "frases": [
+        "Sin perseguir a nadie.",
+        "Sin hojas de cálculo.",
+        "Cobra *a tiempo*."
+      ]
+    },
+    {
+      "tipo": "orbita",
+      "golpes": 6,
+      "texto": "Se conecta con lo que ya usas",
+      "elementos": [
+        {
+          "texto": "@"
+        },
+        {
+          "texto": "XLS"
+        },
+        {
+          "texto": "$"
+        },
+        {
+          "texto": "PDF"
+        },
+        {
+          "texto": "CRM"
+        },
+        {
+          "texto": "SMS"
+        },
+        {
+          "texto": "#"
+        },
+        {
+          "texto": "%"
+        }
+      ]
+    },
+    {
+      "tipo": "firma",
+      "golpes": 6,
+      "lema": "Tus cobros, en orden",
+      "cta": "Pruébalo gratis"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "tipo": "video",
+  "marca": {
+    "nombre": "Faro",
+    "simbolo": {
+      "trazo": "M42 6 H58 L62 24 H38 Z M39 30 H61 L70 94 H30 Z M6 12 L30 18 L30 24 L6 30 Z M94 12 L70 18 L70 24 L94 30 Z",
+      "caja": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "colores": {
+      "claro": "#F3F2EE",
+      "oscuro": "#0B0D12",
+      "principal": "#FF4B3E",
+      "secundario": "#6C8CFF",
+      "acento": "#3DF5A6"
+    }
+  },
+  "bpm": 120,
+  "formatos": [
+    "16:9",
+    "9:16"
+  ],
+  "musica": true,
+  "ambiente": "tecnico",
+  "escenas": [
+    {
+      "tipo": "cifra",
+      "golpes": 5,
+      "texto": "En 202",
+      "de": "6",
+      "a": "7"
+    },
+    {
+      "tipo": "terminales",
+      "golpes": 8,
+      "texto": "todos tienen algo que decir",
+      "lugares": [
+        "Correo nuevo",
+        "Buscador",
+        "Chat del equipo",
+        "Notas"
+      ]
+    },
+    {
+      "tipo": "ventanas",
+      "golpes": 7,
+      "texto": "y todos lo dicen a la vez",
+      "ventanas": [
+        {
+          "titulo": "Oferta"
+        },
+        {
+          "titulo": "Novedades"
+        },
+        {
+          "titulo": "Aviso"
+        },
+        {
+          "titulo": "Lanzamiento"
+        },
+        {
+          "titulo": "Boletín"
+        }
+      ]
+    },
+    {
+      "tipo": "pixeles",
+      "golpes": 4,
+      "forma": "ruido",
+      "texto": "El ruido tapa el mensaje"
+    },
+    {
+      "tipo": "pixeles",
+      "golpes": 5,
+      "forma": "faro",
+      "texto": "Una buena señal lo guía",
+      "abajo": true
+    },
+    {
+      "tipo": "pixeles",
+      "golpes": 2,
+      "forma": "simbolo"
+    },
+    {
+      "tipo": "autoria",
+      "golpes": 4,
+      "texto": "señal por"
+    },
+    {
+      "tipo": "sello",
+      "golpes": 7,
+      "lema": "Lanzamientos que sí se ven",
+      "cta": "Cuéntanos tu idea"
+    }
+  ]
+}

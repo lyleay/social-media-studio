@@ -1,0 +1,83 @@
+{
+  "tipo": "video",
+  "marca": {
+    "nombre": "Lumbre",
+    "simbolo": {
+      "trazo": "M50 6 C56 26 78 38 78 63 A28 28 0 0 1 22 63 C22 50 30 42 36 32 C39 42 44 46 48 46 C54 36 53 20 50 6 Z",
+      "caja": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "colores": {
+      "claro": "#FFF7EE",
+      "oscuro": "#150705",
+      "principal": "#E8501A",
+      "secundario": "#FFB36B",
+      "acento": "#FFD9A0"
+    }
+  },
+  "bpm": 100,
+  "formatos": [
+    "16:9",
+    "9:16"
+  ],
+  "musica": true,
+  "ambiente": "calido",
+  "escenas": [
+    {
+      "tipo": "frase",
+      "golpes": 14,
+      "inicio": "Cocinar",
+      "fija": "empieza con",
+      "final": "una receta.",
+      "pregunta": "algo calientito con calabaza",
+      "nuevoInicio": "Aquí",
+      "nuevoFinal": "un antojo."
+    },
+    {
+      "tipo": "rueda",
+      "golpes": 8,
+      "palabra": "un antojo",
+      "opciones": [
+        "Tacos",
+        "Sopas",
+        "Postres",
+        "Desayunos",
+        "Botanas"
+      ]
+    },
+    {
+      "tipo": "carrusel",
+      "golpes": 10,
+      "tarjetas": [
+        {
+          "titulo": "Crema de calabaza"
+        },
+        {
+          "titulo": "Tacos dorados"
+        },
+        {
+          "titulo": "Pan de elote"
+        },
+        {
+          "titulo": "Chilaquiles"
+        },
+        {
+          "titulo": "Arroz con leche"
+        },
+        {
+          "titulo": "Tostadas"
+        }
+      ]
+    },
+    {
+      "tipo": "inundacion",
+      "golpes": 7,
+      "lema": "¿Qué se te antoja hoy?",
+      "cta": "Cocina con Lumbre"
+    }
+  ]
+}

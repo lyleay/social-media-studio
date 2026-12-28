@@ -12,6 +12,26 @@ Usa `video-motion` con `ancla`.
 
 Usa `video-motion` con `historia`, sin la escena `conteo`.
 
+## Presentar una idea o un cambio
+> Video estilo resplandor para **Tregua**, app de meditación. La frase: "Descansar empieza con vacaciones" cambia a "Descansar empieza con diez minutos". Morado profundo. Fotos de las sesiones en `recursos/`.
+
+Usa `video-motion` con `resplandor`.
+
+## Evento juvenil o deportivo
+> Video estilo rebote para el torneo de barrio **Cascarita**. Naranja, azul y amarillo. Palabras: Futbol, Básquet, Voley, Tenis. Cierre: "Inscribe a tu equipo".
+
+Usa `video-motion` con `rebote`.
+
+## Demostración de software
+> Video estilo demo de mi sistema de inventario **Anaquel**. Alguien pregunta "¿Qué se me acaba esta semana?" y se ve la tabla con producto, existencias, días y qué pedir. Datos de ejemplo.
+
+Usa `video-motion` con `demo`.
+
+## Lanzamiento con tensión
+> Video estilo señal para la agencia **Norte**. Abre con "Versión 1" que cambia a 2. El problema: "todos los sitios se ven iguales". Cierra con "Haz uno que no".
+
+Usa `video-motion` con `senal`.
+
 ## Descuento de fin de semana
 > Anuncio 9:16 y 1:1: corte y barba de $350 a $245, solo sábado. Barbería Norte, negro y dorado.
 
