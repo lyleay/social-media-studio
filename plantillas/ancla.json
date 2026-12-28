@@ -1,0 +1,130 @@
+{
+  "tipo": "video",
+  "marca": {
+    "nombre": "Voltio",
+    "simbolo": {
+      "trazo": "M58 6 L20 56 L46 56 L38 94 L80 40 L53 40 Z",
+      "caja": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "colores": {
+      "claro": "#FFF6EE",
+      "oscuro": "#17100E",
+      "principal": "#FF5A36",
+      "secundario": "#FFB59E",
+      "acento": "#D7FF3E"
+    }
+  },
+  "bpm": 128,
+  "formatos": [
+    "16:9",
+    "9:16"
+  ],
+  "musica": true,
+  "escenas": [
+    {
+      "tipo": "trama",
+      "golpes": 1
+    },
+    {
+      "tipo": "chat",
+      "golpes": 1,
+      "mensajes": [
+        "¿Ya salió?",
+        "¿Dónde lo veo?"
+      ]
+    },
+    {
+      "tipo": "foto",
+      "golpes": 1
+    },
+    {
+      "tipo": "plano",
+      "golpes": 1
+    },
+    {
+      "tipo": "rodillo",
+      "golpes": 1,
+      "valores": [
+        "00:12",
+        "00:08",
+        "00:05",
+        "00:03"
+      ],
+      "unidad": "min"
+    },
+    {
+      "tipo": "titular",
+      "golpes": 1
+    },
+    {
+      "tipo": "ondas",
+      "golpes": 1
+    },
+    {
+      "tipo": "fila",
+      "golpes": 1,
+      "palabras": [
+        "pide",
+        "paga",
+        "listo",
+        "sale",
+        "llega",
+        "disfruta"
+      ]
+    },
+    {
+      "tipo": "pila",
+      "golpes": 1,
+      "palabras": [
+        "rápido",
+        "fast",
+        "rapide",
+        "schnell",
+        "veloce"
+      ]
+    },
+    {
+      "tipo": "mosaico",
+      "golpes": 1
+    },
+    {
+      "tipo": "teclas",
+      "golpes": 1
+    },
+    {
+      "tipo": "ficha",
+      "golpes": 1
+    },
+    {
+      "tipo": "foto",
+      "golpes": 0.25
+    },
+    {
+      "tipo": "ondas",
+      "golpes": 0.25
+    },
+    {
+      "tipo": "titular",
+      "golpes": 0.25
+    },
+    {
+      "tipo": "trama",
+      "golpes": 0.25
+    },
+    {
+      "tipo": "pausa",
+      "golpes": 1
+    },
+    {
+      "tipo": "cierre",
+      "golpes": 5,
+      "lema": "Todo empieza con una chispa",
+      "cta": "Pruébalo hoy"
+    }
+  ]
+}

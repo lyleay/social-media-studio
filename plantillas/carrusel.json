@@ -1,0 +1,55 @@
+{
+  "tipo": "imagenes",
+  "marca": {
+    "nombre": "Marea",
+    "simbolo": {
+      "trazo": "M50 8 C68 32 82 46 82 63 A32 32 0 0 1 18 63 C18 46 32 32 50 8 Z",
+      "caja": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "colores": {
+      "claro": "#F3FAF7",
+      "oscuro": "#0A1F24",
+      "principal": "#0B6E6E",
+      "secundario": "#7ED9C8",
+      "acento": "#FFC94D"
+    }
+  },
+  "formatos": [
+    "4:5"
+  ],
+  "escenas": [
+    {
+      "tipo": "portada",
+      "titulo": "3 errores que arruinan tu primer anuncio",
+      "texto": "Y cómo arreglarlos hoy"
+    },
+    {
+      "tipo": "punto",
+      "numero": "1",
+      "titulo": "Empezar con tu logo",
+      "texto": "Abre con el resultado o el problema. El logo va al final."
+    },
+    {
+      "tipo": "punto",
+      "numero": "2",
+      "titulo": "Decir cinco cosas a la vez",
+      "texto": "Un anuncio, una idea. Guarda las otras cuatro para otra pieza."
+    },
+    {
+      "tipo": "punto",
+      "numero": "3",
+      "titulo": "No pedir nada",
+      "texto": "Cierra con una sola acción, clara y fácil de cumplir."
+    },
+    {
+      "tipo": "llamada",
+      "titulo": "Guárdalo para tu próxima campaña",
+      "boton": "Síguenos para más"
+    }
+  ]
+}

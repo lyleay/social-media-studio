@@ -1,0 +1,48 @@
+{
+  "tipo": "capa",
+  "marca": {
+    "nombre": "Voltio",
+    "simbolo": {
+      "trazo": "M58 6 L20 56 L46 56 L38 94 L80 40 L53 40 Z",
+      "caja": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "colores": {
+      "claro": "#FFF6EE",
+      "oscuro": "#17100E",
+      "principal": "#FF5A36",
+      "secundario": "#FFB59E",
+      "acento": "#D7FF3E"
+    }
+  },
+  "bpm": 120,
+  "formatos": [
+    "9:16",
+    "16:9"
+  ],
+  "fps": 30,
+  "escenas": [
+    {
+      "tipo": "tercio",
+      "segundos": 4,
+      "nombre": "Nombre Apellido",
+      "cargo": "Cargo o tema"
+    },
+    {
+      "tipo": "boton",
+      "segundos": 3,
+      "texto": "Seguir",
+      "despues": "Siguiendo"
+    },
+    {
+      "tipo": "etiqueta",
+      "segundos": 3,
+      "grande": "-30%",
+      "texto": "solo hoy"
+    }
+  ]
+}

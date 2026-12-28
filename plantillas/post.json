@@ -1,0 +1,34 @@
+{
+  "tipo": "imagenes",
+  "marca": {
+    "nombre": "Brote",
+    "simbolo": {
+      "trazo": "M18 82 C14 38 40 14 86 14 C86 60 62 86 18 82 Z M30 70 C42 52 54 42 68 32 C56 48 46 58 36 74 Z",
+      "caja": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "colores": {
+      "claro": "#F6F8EC",
+      "oscuro": "#10231A",
+      "principal": "#1F7A3D",
+      "secundario": "#A9DDA0",
+      "acento": "#FF8A5B"
+    }
+  },
+  "formatos": [
+    "1:1",
+    "4:5",
+    "9:16"
+  ],
+  "escenas": [
+    {
+      "tipo": "portada",
+      "titulo": "Nuevo tueste de la semana",
+      "texto": "Notas de cacao y naranja"
+    }
+  ]
+}

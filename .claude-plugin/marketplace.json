@@ -1,0 +1,25 @@
+{
+  "name": "social-media-studio",
+  "description": "Estudio de contenido para redes sociales y sus dos bibliotecas de skills",
+  "owner": {
+    "name": "lyleay",
+    "url": "https://github.com/lyleay"
+  },
+  "plugins": [
+    {
+      "name": "social-media-studio",
+      "source": "./",
+      "description": "Las 5 skills del estudio y el motor de video. Consulta las bibliotecas bajo demanda."
+    },
+    {
+      "name": "biblioteca-social",
+      "source": "./library/social-media-skills",
+      "description": "Opcional: activa las 106 skills de social-media-skills.com como skills nativas."
+    },
+    {
+      "name": "linkedin-charlie",
+      "source": "./library/linkedin-charlie",
+      "description": "Opcional: activa las 17 skills de Charlie Hills como skills nativas."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+node_modules/
+local/
+proyectos/
+.construido/
+revision/
+salida/
+.hyperframes/
+.env*
+.claude/settings.local.json
+*.log

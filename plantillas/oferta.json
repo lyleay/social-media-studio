@@ -1,0 +1,63 @@
+{
+  "tipo": "video",
+  "marca": {
+    "nombre": "Brote",
+    "simbolo": {
+      "trazo": "M18 82 C14 38 40 14 86 14 C86 60 62 86 18 82 Z M30 70 C42 52 54 42 68 32 C56 48 46 58 36 74 Z",
+      "caja": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "colores": {
+      "claro": "#F6F8EC",
+      "oscuro": "#10231A",
+      "principal": "#1F7A3D",
+      "secundario": "#A9DDA0",
+      "acento": "#FF8A5B"
+    }
+  },
+  "bpm": 120,
+  "formatos": [
+    "9:16",
+    "1:1"
+  ],
+  "musica": true,
+  "escenas": [
+    {
+      "tipo": "texto",
+      "golpes": 3,
+      "texto": "Tu café merece mejor grano",
+      "fondo": "oscuro"
+    },
+    {
+      "tipo": "oferta",
+      "golpes": 4,
+      "antes": "$320",
+      "grande": "$224",
+      "texto": "Solo este fin de semana"
+    },
+    {
+      "tipo": "lista",
+      "golpes": 5,
+      "titulo": "Incluye",
+      "puntos": [
+        "Tueste de la semana",
+        "Molido a tu gusto",
+        "Envío gratis"
+      ]
+    },
+    {
+      "tipo": "ondas",
+      "golpes": 1
+    },
+    {
+      "tipo": "cierre",
+      "golpes": 5,
+      "lema": "De la finca a tu taza",
+      "cta": "Pide el tuyo"
+    }
+  ]
+}

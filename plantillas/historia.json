@@ -1,0 +1,80 @@
+{
+  "tipo": "video",
+  "marca": {
+    "nombre": "Marea",
+    "simbolo": {
+      "trazo": "M50 8 C68 32 82 46 82 63 A32 32 0 0 1 18 63 C18 46 32 32 50 8 Z",
+      "caja": [
+        0,
+        0,
+        100,
+        100
+      ]
+    },
+    "colores": {
+      "claro": "#F3FAF7",
+      "oscuro": "#0A1F24",
+      "principal": "#0B6E6E",
+      "secundario": "#7ED9C8",
+      "acento": "#FFC94D"
+    }
+  },
+  "bpm": 125,
+  "formatos": [
+    "16:9",
+    "9:16"
+  ],
+  "musica": true,
+  "producto": {
+    "nombre": "Botella 750",
+    "detalle": "Acero térmico",
+    "precio": "$450"
+  },
+  "escenas": [
+    {
+      "tipo": "producto",
+      "golpes": 5,
+      "titular": "Ya está aquí."
+    },
+    {
+      "tipo": "accion",
+      "golpes": 6,
+      "titulo": "Botella 750",
+      "filas": [
+        [
+          "Cantidad",
+          "1",
+          "2"
+        ],
+        [
+          "Total",
+          "$450",
+          "$900"
+        ]
+      ],
+      "boton": "Comprar ahora"
+    },
+    {
+      "tipo": "confirmacion",
+      "golpes": 2.5,
+      "texto": "Pedido listo"
+    },
+    {
+      "tipo": "conteo",
+      "golpes": 6,
+      "hasta": 500,
+      "etiqueta": "piezas de la primera edición"
+    },
+    {
+      "tipo": "celebracion",
+      "golpes": 4,
+      "texto": "Se agotó."
+    },
+    {
+      "tipo": "bandas",
+      "golpes": 6,
+      "lema": "Vuelve en marzo",
+      "cta": "Únete a la lista"
+    }
+  ]
+}
